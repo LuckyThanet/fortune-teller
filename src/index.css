@@ -1,0 +1,308 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Prompt:wght@300;400;600&display=swap");
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --mystic-gold: #d4af37;
+  --mystic-gold-hover: #f9d71c;
+  --mystic-dark-green: #1a3625;
+  --mystic-dark-green-hover: #244c34;
+  --mystic-violet: #a855f7;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  font-family: "Prompt", "Helvetica Neue", Arial, sans-serif;
+}
+
+.font-serif {
+  font-family: "Playfair Display", "Merriweather", serif;
+}
+
+@keyframes pulseGlow {
+  0% {
+    filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.5));
+  }
+
+  100% {
+    filter: drop-shadow(0 0 30px rgba(168, 85, 247, 1));
+  }
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-10vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes smokeDrift {
+  0% {
+    background-position: 0% 0%;
+  }
+
+  100% {
+    background-position: 100% -100%;
+  }
+}
+
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s infinite alternate;
+}
+
+.animate-smoke-drift {
+  animation: smokeDrift 20s infinite linear;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.9s ease-out both;
+}
+
+.bg-radial-vignette {
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+}
+
+.smoke-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(0, 0, 0, 0.6) 100%
+    ),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.01' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23a)' opacity='.1'/></svg>");
+  background-size:
+    cover,
+    200% 200%;
+  mix-blend-mode: screen;
+}
+
+.particle {
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--mystic-violet);
+  box-shadow:
+    0 0 10px var(--mystic-violet),
+    0 0 20px var(--mystic-violet);
+  opacity: 0;
+}
+
+.particle:nth-child(1) {
+  left: 10%;
+  animation: floatParticle 8s infinite linear 0s;
+}
+
+.particle:nth-child(2) {
+  left: 20%;
+  animation: floatParticle 12s infinite linear 2s;
+}
+
+.particle:nth-child(3) {
+  left: 30%;
+  animation: floatParticle 9s infinite linear 1s;
+}
+
+.particle:nth-child(4) {
+  left: 40%;
+  animation: floatParticle 11s infinite linear 4s;
+}
+
+.particle:nth-child(5) {
+  left: 50%;
+  animation: floatParticle 10s infinite linear 0s;
+}
+
+.particle:nth-child(6) {
+  left: 60%;
+  animation: floatParticle 13s infinite linear 3s;
+}
+
+.particle:nth-child(7) {
+  left: 70%;
+  animation: floatParticle 9s infinite linear 2s;
+}
+
+.particle:nth-child(8) {
+  left: 80%;
+  animation: floatParticle 14s infinite linear 5s;
+}
+
+.particle:nth-child(9) {
+  left: 90%;
+  animation: floatParticle 11s infinite linear 1s;
+}
+
+.input-panel {
+  position: relative;
+  width: 100%;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 1rem 1.5rem;
+  text-align: center;
+  outline: none;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+  transition: all 0.3s ease;
+}
+
+.input-panel:focus {
+  border-color: var(--mystic-gold);
+  box-shadow:
+    0 0 0 1px var(--mystic-gold),
+    0 0 20px rgba(212, 175, 55, 0.25);
+}
+
+.tag-pill {
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.375rem 1rem;
+  font-size: 0.875rem;
+  color: #e5e7eb;
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+}
+
+.tag-pill:hover,
+.tag-pill--hovered,
+.tag-pill--active {
+  border-color: var(--mystic-gold);
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--mystic-gold);
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.action-button {
+  border-radius: 0.25rem;
+  padding: 0.75rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.action-button--primary {
+  border: 1px solid var(--mystic-gold);
+  background: var(--mystic-dark-green);
+  color: var(--mystic-gold);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.action-button--primary:hover {
+  background: var(--mystic-dark-green-hover);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+}
+
+.action-button--secondary {
+  background: var(--mystic-gold);
+  color: #000;
+}
+
+.action-button--secondary:hover {
+  background: var(--mystic-gold-hover);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+}
+
+.tarot-arc {
+  position: relative;
+  display: flex;
+  height: 150px;
+  align-items: flex-end;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.tarot-card {
+  position: absolute;
+  bottom: -30px;
+  width: 100px;
+  height: 150px;
+  transform-origin: bottom center;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.tarot-card:hover,
+.tarot-card--hovered {
+  z-index: 50;
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.5);
+  transform: translateY(-40px) scale(1.1) rotate(0deg) !important;
+}
+
+.tarot-card:nth-child(1) {
+  transform: translateX(-240px) rotate(-15deg);
+  z-index: 1;
+}
+
+.tarot-card:nth-child(2) {
+  transform: translateX(-160px) rotate(-10deg);
+  z-index: 2;
+}
+
+.tarot-card:nth-child(3) {
+  transform: translateX(-80px) rotate(-5deg);
+  z-index: 3;
+}
+
+.tarot-card:nth-child(4) {
+  transform: translateX(0) rotate(0deg);
+  z-index: 4;
+}
+
+.tarot-card:nth-child(5) {
+  transform: translateX(80px) rotate(5deg);
+  z-index: 3;
+}
+
+.tarot-card:nth-child(6) {
+  transform: translateX(160px) rotate(10deg);
+  z-index: 2;
+}
+
+.tarot-card:nth-child(7) {
+  transform: translateX(240px) rotate(15deg);
+  z-index: 1;
+}
